@@ -42,6 +42,9 @@ class IntegrationTests(unittest.TestCase):
                 with self.subTest(state=state, message=message):
                     renderer.draw(self.game.session, "Ш" * 24, message)
                     self.assertNotEqual(screen.get_at((20, 20)), screen.get_at((20, 300)))
+        for difficulty in ("easy", "normal", "hard"):
+            self.game.session.state = "menu"
+            renderer.draw(self.game.session, "Rizze", selected_difficulty=difficulty)
 
     def test_mouse_actions_and_unrelated_clicks(self):
         inside = pygame.Rect(ACTION_RECT).center

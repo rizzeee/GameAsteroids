@@ -2,6 +2,7 @@
 
 import random
 import unittest
+from unittest.mock import patch
 
 from game.asteroid import Asteroid
 from game.session import Session
@@ -95,3 +96,22 @@ class SessionTests(unittest.TestCase):
         self.assertLess(speeds[1], speeds[2])
         with self.assertRaises(ValueError):
             Session("unknown")
+
+    def test_difficulties_have_obvious_speed_and_spawn_difference(self):
+        speeds, counts = [], []
+        # Одинаковое время и последовательность случайных чисел для всех режимов.
+        for difficulty in ("easy", "normal", "hard"):
+            session = Session(difficulty, random.Random(7))
+            session.start()
+            session.spawn()
+            speeds.append(session.asteroids[0].speed)
+            session.start()
+            with patch("game.asteroid.Asteroid.collides", return_value=False):
+                with patch.object(session, "spawn", wraps=session.spawn) as spawn:
+                    for _ in range(150):
+                        session.update(0.1)
+                    counts.append(spawn.call_count)
+        self.assertGreater(speeds[1], speeds[0] * 1.8)
+        self.assertGreater(speeds[2], speeds[1] * 1.5)
+        self.assertGreater(counts[1], counts[0] * 1.5)
+        self.assertGreater(counts[2], counts[1] * 1.8)

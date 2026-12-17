@@ -64,26 +64,43 @@ class Renderer:
         pygame.draw.circle(self.screen, (43, 53, 68),
                            (round(x - radius * 0.23), round(y - radius * 0.2)), max(3, radius // 4))
 
-    def overlay(self, label, title, subtitle, action, detail):
+    def difficulty_selector(self, selected):
+        """Показать три режима и выделить выбор для следующего полёта."""
+        for number, (difficulty, rect) in enumerate(s.DIFFICULTY_RECTS.items(), 1):
+            button = pygame.Rect(rect)
+            active = difficulty == selected
+            pygame.draw.rect(self.screen, s.CYAN if active else (24, 40, 59),
+                             button, border_radius=8)
+            pygame.draw.rect(self.screen, s.CYAN if active else s.LINE,
+                             button, 1, border_radius=8)
+            self.text(f"{number} / {s.DIFFICULTY_NAMES[difficulty]}", button.center,
+                      17, s.BACKGROUND if active else s.TEXT, center=True)
+        self.text(s.DIFFICULTY_DESCRIPTIONS[selected], (480, 355), 17,
+                  s.MUTED, center=True)
+
+    def overlay(self, label, title, subtitle, action, detail, selected=None):
         """Показать карточку меню, паузы или результата поверх поля."""
         shade = pygame.Surface((s.WIDTH, s.FIELD_BOTTOM - s.FIELD_TOP), pygame.SRCALPHA)
         shade.fill((5, 11, 23, 205))
         self.screen.blit(shade, (0, s.FIELD_TOP))
-        card = pygame.Rect(156, 153, 648, 346)
+        card = pygame.Rect(156, 126, 648, 412)
         pygame.draw.rect(self.screen, s.PANEL, card, border_radius=18)
         pygame.draw.rect(self.screen, s.LINE, card, 1, border_radius=18)
-        pygame.draw.line(self.screen, s.CYAN, (190, 185), (235, 185), 3)
-        self.text(label, (252, 175), 14, s.CYAN)
-        self.text(title, (480, 242), 32, center=True)
-        self.text(subtitle, (480, 290), 17, s.MUTED, center=True)
+        pygame.draw.line(self.screen, s.CYAN, (190, 158), (235, 158), 3)
+        self.text(label, (252, 148), 14, s.CYAN)
+        self.text(title, (480, 207), 32, center=True)
+        self.text(subtitle, (480, 251), 17, s.MUTED, center=True)
+        if selected is not None:
+            self.difficulty_selector(selected)
         button = pygame.Rect(s.ACTION_RECT)
         pygame.draw.rect(self.screen, s.CYAN, button, border_radius=9)
         self.text(action, button.center, 17, s.BACKGROUND, center=True)
-        self.text(detail, (480, 427), 14, s.MUTED, center=True)
+        self.text(detail, (480, 475), 14, s.MUTED, center=True)
 
-    def draw(self, session, player_name, save_message=""):
+    def draw(self, session, player_name, save_message="", selected_difficulty=None):
         """Нарисовать кадр с учётом текущего состояния партии."""
         self.background(session.elapsed)
+        selected = selected_difficulty or session.difficulty
         for asteroid in session.asteroids:
             self.asteroid(asteroid, session.elapsed)
         self.ship(session.player, session.elapsed)
@@ -95,21 +112,23 @@ class Renderer:
         self.text("ПОЛЁТ", (610, 17), 14, s.MUTED)
         self.text(f"{session.elapsed:05.1f} с", (610, 39), 22)
         self.text("СЛОЖНОСТЬ", (780, 17), 14, s.MUTED)
-        self.text(s.DIFFICULTY_NAMES[session.difficulty], (780, 43), 17, s.AMBER)
+        hud_difficulty = selected if session.state == "menu" else session.difficulty
+        self.text(s.DIFFICULTY_NAMES[hud_difficulty], (780, 43), 17, s.AMBER)
         self.text("W / S / стрелки — движение", (28, 586), 17)
         self.text("P / Esc — пауза", (690, 586), 17, s.MUTED)
         self.text("ASTEROIDS  /  +10 за каждый пройденный астероид", (28, 615), 14, s.MUTED)
         if session.state == "menu":
             self.overlay("01 / НАЧАЛО МАРШРУТА", "Кромка орбиты",
-                         "Уклоняйся от астероидов. Продержись как можно дольше.",
-                         "ENTER  /  НАЧАТЬ ПОЛЁТ", "Вверх / вниз — управление     •     Esc — выход")
+                         "Выбери сложность перед полётом",
+                         "ENTER  /  НАЧАТЬ ПОЛЁТ", "1 / 2 / 3 или мышь — выбор     •     Esc — выход", selected)
         elif session.state == "paused":
             self.overlay("ПОЛЁТ ПРИОСТАНОВЛЕН", "Пауза", "Корабль и астероиды ждут тебя.",
                          "ENTER  /  ПРОДОЛЖИТЬ", "P или Esc — продолжить     •     Закрыть окно — выход")
         elif session.state == "game_over":
             self.overlay("СИГНАЛ ПОТЕРЯН", "Полёт завершён",
                          f"Счёт: {session.score}   •   Время: {session.elapsed:.1f} с",
-                         "ENTER  /  НОВЫЙ ПОЛЁТ", "R — повторить     •     Esc — выход")
+                         "ENTER  /  НОВЫЙ ПОЛЁТ", "1 / 2 / 3 — сложность     •     R — повторить     •     Esc — выход",
+                         selected)
             if save_message:
-                self.text(save_message, (480, 469), 14,
+                self.text(save_message, (480, 514), 14,
                           s.RED if "Ошибка" in save_message else s.CYAN, center=True)

@@ -42,12 +42,18 @@
 <span class="o">.</span><span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">player</span> <span class="n">Rizze</span> <span class="o">--</span><span class="n">difficulty</span> <span class="n">normal</span>
 </pre></div>
 </div>
-<p>Сложности: <code class="docutils literal notranslate"><span class="pre">easy</span></code>, <code class="docutils literal notranslate"><span class="pre">normal</span></code>, <code class="docutils literal notranslate"><span class="pre">hard</span></code>. Имя игрока — от 1 до 24 символов.
+<p>Сложности: <code class="docutils literal notranslate"><span class="pre">easy</span></code>, <code class="docutils literal notranslate"><span class="pre">normal</span></code>, <code class="docutils literal notranslate"><span class="pre">hard</span></code>. Перед полётом игра предлагает
+выбрать режим кнопками мыши или клавишами 1, 2, 3. После выбора нажмите
+Enter или «Начать полёт». Параметр <code class="docutils literal notranslate"><span class="pre">--difficulty</span></code> только заранее выделяет
+режим в меню; до старта его можно изменить. После поражения также доступен
+выбор режима для следующей партии. Во время полёта и паузы он заблокирован.
+Имя игрока — от 1 до 24 символов.
 Для справки выполните <code class="docutils literal notranslate"><span class="pre">main.py</span> <span class="pre">--help</span></code> тем же интерпретатором.</p>
 <section id="id2">
 <h2>Управление<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
 <ul class="simple">
 <li><p>Enter, пробел или центральная кнопка мышью — начать или продолжить полёт.</p></li>
+<li><p>1, 2, 3 или кнопки сложности — выбрать режим в меню и после поражения.</p></li>
 <li><p>W/S или стрелки вверх/вниз — перемещение корабля.</p></li>
 <li><p>P или Esc во время полёта — пауза и продолжение.</p></li>
 <li><p>R после поражения — новая партия; Enter и кнопка также начинают новую партию.</p></li>
@@ -65,6 +71,12 @@
 За первые 90 секунд скорость астероидов растёт, а интервал появления
 уменьшается; затем оба изменения ограничены. Одна партия — одна попытка.
 Выстрелов и дополнительных жизней в выбранной механике нет.</p>
+<p>Базовые параметры: лёгкая — 150 пикселей/с и астероид каждые 1,8 с;
+обычная — 280 пикселей/с и 0,95 с; сложная — 440 пикселей/с и 0,45 с.
+К скорости применяется случайный множитель 0,9–1,15, к интервалу —
+0,85–1,15. Таким образом, сложный режим примерно втрое быстрее лёгкого
+и создаёт астероиды вчетверо чаще. Изменения со временем ограничены
+одинаково для всех трёх режимов.</p>
 </section>
 <section id="id4">
 <h2>Результаты<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
@@ -81,6 +93,8 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">attempt</span></code> — номер попытки в пределах запуска приложения;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">outcome</span></code> — <code class="docutils literal notranslate"><span class="pre">collision</span></code> (столкновение) или <code class="docutils literal notranslate"><span class="pre">quit</span></code> (выход).</p></li>
 </ul>
+<p>В JSON остаётся сложность, на которой партия действительно сыграна.
+Выбор другого режима на экране поражения не изменяет предыдущий результат.</p>
 <p>История обновляется через временный файл. Если старый JSON повреждён,
 приложение сообщает об ошибке и сохраняет исходный файл без изменений.
 При запрете записи игра также остаётся доступной. Подробность выводится

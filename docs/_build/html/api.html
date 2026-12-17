@@ -72,6 +72,14 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="game.app.Game.select_difficulty">
+<span class="sig-name descname"><span class="pre">select_difficulty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">difficulty</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.select_difficulty" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выбрать режим следующей партии в меню или после поражения.</p>
+<p>Сложность завершённой партии не меняется: JSON и статистика
+продолжают относиться к тому режиму, в котором игрок летел.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="game.app.Game.save_result">
 <span class="sig-name descname"><span class="pre">save_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outcome</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.save_result" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Один раз сохранить результат сыгранной партии или сообщить об ошибке.</p>
@@ -213,14 +221,20 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.difficulty_selector">
+<span class="sig-name descname"><span class="pre">difficulty_selector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selected</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.difficulty_selector" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать три режима и выделить выбор для следующего полёта.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="game.renderer.Renderer.overlay">
-<span class="sig-name descname"><span class="pre">overlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.overlay" title="Ссылка на это определение">¶</a></dt>
+<span class="sig-name descname"><span class="pre">overlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.overlay" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Показать карточку меню, паузы или результата поверх поля.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="game.renderer.Renderer.draw">
-<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.draw" title="Ссылка на это определение">¶</a></dt>
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_difficulty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.draw" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Нарисовать кадр с учётом текущего состояния партии.</p>
 </dd></dl>
 
