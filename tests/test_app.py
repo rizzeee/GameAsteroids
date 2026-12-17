@@ -1,0 +1,78 @@
+"""Проверки событий и сохранения результатов приложения."""
+
+from contextlib import redirect_stderr
+from io import StringIO
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import pygame
+
+from game.app import Game
+
+
+def key(code):
+    """Создать событие нажатия клавиши для проверки обработчика."""
+    return pygame.event.Event(pygame.KEYDOWN, key=code)
+
+
+class AppTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.path = Path(self.directory.name) / "results.json"
+        self.game = Game("Андрей", "normal", self.path)
+
+    def test_menu_does_not_save_result(self):
+        self.game.save_result("quit")
+        self.assertFalse(self.path.exists())
+
+    def test_keyboard_and_focus(self):
+        self.game.running = True
+        self.game.handle_event(key(pygame.K_RETURN))
+        self.assertEqual(self.game.session.state, "playing")
+        self.game.handle_event(key(pygame.K_ESCAPE))
+        self.assertEqual(self.game.session.state, "paused")
+        self.game.handle_event(key(pygame.K_SPACE))
+        self.game.handle_event(pygame.event.Event(pygame.WINDOWFOCUSLOST))
+        self.assertEqual(self.game.session.state, "paused")
+        self.game.handle_event(key(pygame.K_p))
+        self.assertEqual(self.game.session.state, "playing")
+        self.game.handle_event(key(pygame.K_a))
+        self.assertEqual(self.game.session.state, "playing")
+        self.game.handle_event(pygame.event.Event(pygame.QUIT))
+        self.assertFalse(self.game.running)
+
+    def test_result_saved_once_and_replay_saved_separately(self):
+        self.game.start_session()
+        self.game.session.score = 30
+        self.game.session.elapsed = 12.34
+        self.game.session.state = "game_over"
+        self.game.save_result("collision")
+        self.game.save_result("quit")
+        first = self.game.store.load()
+        self.assertEqual(len(first), 1)
+        self.assertEqual(first[0]["score"], 30)
+        self.assertEqual(first[0]["player"], "Андрей")
+        self.assertEqual(first[0]["duration_seconds"], 12.34)
+        self.game.handle_event(key(pygame.K_r))
+        self.game.save_result("quit")
+        self.assertEqual(len(self.game.store.load()), 2)
+        self.assertEqual(self.game.store.load()[1]["attempt"], 2)
+
+    def test_save_error_keeps_application_available(self):
+        self.game.start_session()
+        with patch.object(self.game.store, "append", side_effect=PermissionError("read-only")):
+            with redirect_stderr(StringIO()) as output:
+                self.game.save_result("collision")
+        self.assertIn("Не удалось сохранить", output.getvalue())
+        self.assertIn("Ошибка", self.game.save_message)
+        self.assertEqual(self.game.session.state, "playing")
+
+    def test_escape_from_menu_and_game_over(self):
+        for state in ("menu", "game_over"):
+            self.game.running = True
+            self.game.session.state = state
+            self.game.handle_event(key(pygame.K_ESCAPE))
+            self.assertFalse(self.game.running)
