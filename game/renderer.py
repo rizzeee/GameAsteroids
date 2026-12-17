@@ -1,5 +1,6 @@
 """Отрисовка космического поля, корабля и интерфейса средствами Pygame."""
 
+import math
 import random
 
 import pygame
@@ -12,7 +13,7 @@ class Renderer:
 
     def __init__(self, screen):
         self.screen = screen
-        # DejaVu Sans поставляется вместе с Pygame и содержит кириллицу.
+        # Ищем установленный шрифт с кириллицей; при отсутствии — шрифт Pygame.
         self.fonts = {size: pygame.font.Font(pygame.font.match_font(
             "dejavusans,arial,segoeui"), size) for size in (14, 17, 22, 32, 48)}
         rng = random.Random(12)
@@ -50,11 +51,65 @@ class Renderer:
                             [(x + 17, y), (x - 12, y - 7), (x - 5, y), (x - 12, y + 7)])
         pygame.draw.circle(self.screen, s.BACKGROUND, (x + 2, y), 4)
 
-    def draw(self, player, elapsed):
-        """Показать прототип с управляемым кораблём."""
-        self.background(elapsed)
-        self.ship(player, elapsed)
-        self.text("КРОМКА ОРБИТЫ", (28, 27), 22)
-        self.text("ASTEROIDS / ПОЛЁТ", (710, 33), 14, s.CYAN)
-        self.text("W / S или стрелки — движение вверх и вниз", (28, 588))
-        self.text("Esc — выход", (770, 588), color=s.MUTED)
+    def asteroid(self, asteroid, elapsed):
+        """Нарисовать камень с неровным контуром внутри круга столкновений."""
+        x, y, radius = asteroid.x, asteroid.y, asteroid.radius
+        points = []
+        for i in range(10):
+            angle = i * math.tau / 10 + elapsed * 0.3
+            r = radius * (0.9 if i % 3 == 0 else 1)
+            points.append((round(x + math.cos(angle) * r), round(y + math.sin(angle) * r)))
+        pygame.draw.polygon(self.screen, (68, 79, 94), points)
+        pygame.draw.polygon(self.screen, (141, 151, 163), points, 2)
+        pygame.draw.circle(self.screen, (43, 53, 68),
+                           (round(x - radius * 0.23), round(y - radius * 0.2)), max(3, radius // 4))
+
+    def overlay(self, label, title, subtitle, action, detail):
+        """Показать карточку меню, паузы или результата поверх поля."""
+        shade = pygame.Surface((s.WIDTH, s.FIELD_BOTTOM - s.FIELD_TOP), pygame.SRCALPHA)
+        shade.fill((5, 11, 23, 205))
+        self.screen.blit(shade, (0, s.FIELD_TOP))
+        card = pygame.Rect(156, 153, 648, 346)
+        pygame.draw.rect(self.screen, s.PANEL, card, border_radius=18)
+        pygame.draw.rect(self.screen, s.LINE, card, 1, border_radius=18)
+        pygame.draw.line(self.screen, s.CYAN, (190, 185), (235, 185), 3)
+        self.text(label, (252, 175), 14, s.CYAN)
+        self.text(title, (480, 242), 32, center=True)
+        self.text(subtitle, (480, 290), 17, s.MUTED, center=True)
+        button = pygame.Rect(284, 335, 392, 54)
+        pygame.draw.rect(self.screen, s.CYAN, button, border_radius=9)
+        self.text(action, button.center, 17, s.BACKGROUND, center=True)
+        self.text(detail, (480, 427), 14, s.MUTED, center=True)
+
+    def draw(self, session, player_name, save_message=""):
+        """Нарисовать кадр с учётом текущего состояния партии."""
+        self.background(session.elapsed)
+        for asteroid in session.asteroids:
+            self.asteroid(asteroid, session.elapsed)
+        self.ship(session.player, session.elapsed)
+        pygame.draw.rect(self.screen, s.PANEL, (0, 0, s.WIDTH, s.FIELD_TOP))
+        self.text("КРОМКА ОРБИТЫ", (28, 18), 22)
+        self.text(f"Пилот: {player_name}", (28, 51), 14, s.MUTED)
+        self.text("СЧЁТ", (460, 17), 14, s.MUTED)
+        self.text(f"{session.score:04d}", (460, 39), 22, s.CYAN)
+        self.text("ПОЛЁТ", (610, 17), 14, s.MUTED)
+        self.text(f"{session.elapsed:05.1f} с", (610, 39), 22)
+        self.text("СЛОЖНОСТЬ", (780, 17), 14, s.MUTED)
+        self.text(s.DIFFICULTY_NAMES[session.difficulty], (780, 43), 17, s.AMBER)
+        self.text("W / S / стрелки — движение", (28, 586), 17)
+        self.text("P / Esc — пауза", (690, 586), 17, s.MUTED)
+        self.text("ASTEROIDS  /  +10 за каждый пройденный астероид", (28, 615), 14, s.MUTED)
+        if session.state == "menu":
+            self.overlay("01 / НАЧАЛО МАРШРУТА", "Кромка орбиты",
+                         "Уклоняйся от астероидов. Продержись как можно дольше.",
+                         "ENTER  /  НАЧАТЬ ПОЛЁТ", "Вверх / вниз — управление     •     Esc — выход")
+        elif session.state == "paused":
+            self.overlay("ПОЛЁТ ПРИОСТАНОВЛЕН", "Пауза", "Корабль и астероиды ждут тебя.",
+                         "ENTER  /  ПРОДОЛЖИТЬ", "P или Esc — продолжить     •     Закрыть окно — выход")
+        elif session.state == "game_over":
+            self.overlay("СИГНАЛ ПОТЕРЯН", "Полёт завершён",
+                         f"Счёт: {session.score}   •   Время: {session.elapsed:.1f} с",
+                         "ENTER  /  НОВЫЙ ПОЛЁТ", "R — повторить     •     Esc — выход")
+            if save_message:
+                self.text(save_message, (480, 469), 14,
+                          s.RED if "Ошибка" in save_message else s.CYAN, center=True)
