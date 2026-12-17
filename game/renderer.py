@@ -76,7 +76,7 @@ class Renderer:
         self.text(label, (252, 175), 14, s.CYAN)
         self.text(title, (480, 242), 32, center=True)
         self.text(subtitle, (480, 290), 17, s.MUTED, center=True)
-        button = pygame.Rect(284, 335, 392, 54)
+        button = pygame.Rect(s.ACTION_RECT)
         pygame.draw.rect(self.screen, s.CYAN, button, border_radius=9)
         self.text(action, button.center, 17, s.BACKGROUND, center=True)
         self.text(detail, (480, 427), 14, s.MUTED, center=True)

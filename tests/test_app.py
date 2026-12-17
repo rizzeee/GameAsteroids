@@ -76,3 +76,13 @@ class AppTests(unittest.TestCase):
             self.game.session.state = state
             self.game.handle_event(key(pygame.K_ESCAPE))
             self.assertFalse(self.game.running)
+
+    def test_keypad_enter_and_minimize(self):
+        self.game.handle_event(key(pygame.K_KP_ENTER))
+        self.assertEqual(self.game.session.state, "playing")
+        self.game.handle_event(pygame.event.Event(pygame.WINDOWMINIMIZED))
+        self.assertEqual(self.game.session.state, "paused")
+        self.game.handle_event(pygame.event.Event(pygame.WINDOWFOCUSLOST))
+        self.assertEqual(self.game.session.state, "paused")
+        self.game.handle_event(key(pygame.K_KP_ENTER))
+        self.assertEqual(self.game.session.state, "playing")

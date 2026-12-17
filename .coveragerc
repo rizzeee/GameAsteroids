@@ -1,0 +1,7 @@
+[run]
+source = game, main
+branch = True
+
+[report]
+show_missing = True
+fail_under = 95

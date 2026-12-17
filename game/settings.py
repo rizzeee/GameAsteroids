@@ -22,3 +22,4 @@ DIFFICULTIES = {
     "hard": (320, 0.85),
 }
 DIFFICULTY_NAMES = {"easy": "Лёгкая", "normal": "Обычная", "hard": "Сложная"}
+ACTION_RECT = (284, 335, 392, 54)

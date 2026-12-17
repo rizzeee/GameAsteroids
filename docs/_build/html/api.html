@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Модули и классы &#8212; Кромка орбиты — руководство и код</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=233735d0"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Устройство проекта" href="architecture.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Модули и классы<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-main">
+<span id="id2"></span><h2>Запуск<a class="headerlink" href="#module-main" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Точка входа в игру «Кромка орбиты».</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Прочитать параметры и запустить игру; вернуть код завершения.</p>
+</dd></dl>
+
+<p id="module-game.cli">Параметры запуска через argparse.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="game.cli.player_name">
+<span class="sig-prename descclassname"><span class="pre">game.cli.</span></span><span class="sig-name descname"><span class="pre">player_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.cli.player_name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить непустое имя длиной не больше 24 символов.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.cli.parse_arguments">
+<span class="sig-prename descclassname"><span class="pre">game.cli.</span></span><span class="sig-name descname"><span class="pre">parse_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.cli.parse_arguments" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разобрать имя игрока и сложность; argv позволяет тестировать CLI.</p>
+</dd></dl>
+
+</section>
+<section id="module-game.app">
+<span id="id3"></span><h2>Приложение<a class="headerlink" href="#module-game.app" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Окно приложения и основной цикл Pygame.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.app.Game">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.app.</span></span><span class="sig-name descname"><span class="pre">Game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Rizze'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">difficulty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">WindowsPath('C:/Users/Rizze/Documents/ChatGPT/Universaty/Выполненные</span> <span class="pre">работы/Языки/GameAsteroids/results/results.json')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускать игровой цикл и обрабатывать клавиатуру.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.app.Game.start_session">
+<span class="sig-name descname"><span class="pre">start_session</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.start_session" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Начать следующую попытку и разрешить запись нового результата.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.app.Game.save_result">
+<span class="sig-name descname"><span class="pre">save_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outcome</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.save_result" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Один раз сохранить результат сыгранной партии или сообщить об ошибке.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.app.Game.primary_action">
+<span class="sig-name descname"><span class="pre">primary_action</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.primary_action" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполнить действие центральной кнопки или клавиши Enter.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.app.Game.handle_event">
+<span class="sig-name descname"><span class="pre">handle_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.handle_event" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обработать запуск, паузу, перезапуск, выход и потерю фокуса.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.app.Game.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.app.Game.run" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открыть окно, обновлять объекты и корректно завершить Pygame.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.session">
+<span id="id4"></span><h2>Игровые правила<a class="headerlink" href="#module-game.session" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Правила полёта, счёт и состояния партии без зависимости от окна.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.session.Session">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.session.</span></span><span class="sig-name descname"><span class="pre">Session</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">difficulty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.session.Session" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Хранить одну партию: menu, playing, paused или game_over.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.Session.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.session.Session.start" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Начать новую партию, сбросив все данные предыдущей.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.Session.toggle_pause">
+<span class="sig-name descname"><span class="pre">toggle_pause</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.session.Session.toggle_pause" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Поставить активную партию на паузу или продолжить её.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.Session.spawn">
+<span class="sig-name descname"><span class="pre">spawn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.session.Session.spawn" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создать астероид справа, оставив его внутри вертикальных границ.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.Session.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.session.Session.update" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обновить активную партию небольшими шагами.</p>
+<p>Шаг не больше 1/120 секунды предотвращает проскок астероида
+сквозь корабль. После зависания учитываем не больше 0.1 секунды,
+чтобы возвращение в окно не приводило к внезапному поражению.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-game.player">Корабль игрока и движение в пределах игрового поля.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.player.Player">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.player.</span></span><span class="sig-name descname"><span class="pre">Player</span></span><a class="headerlink" href="#game.player.Player" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Корабль с вещественной координатой для плавного движения.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="game.player.Player.rect">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rect</span></span><a class="headerlink" href="#game.player.Player.rect" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вернуть прямоугольник столкновений в координатах окна.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.player.Player.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.player.Player.update" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Переместить корабль вверх (-1) или вниз (+1) за dt секунд.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-game.asteroid">Движение астероида и проверка контакта с кораблём.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.asteroid.Asteroid">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.asteroid.</span></span><span class="sig-name descname"><span class="pre">Asteroid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.asteroid.Asteroid" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Круглый астероид, летящий справа налево с постоянной скоростью.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.asteroid.Asteroid.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.asteroid.Asteroid.update" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Продвинуть астероид за dt секунд.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="game.asteroid.Asteroid.offscreen">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">offscreen</span></span><a class="headerlink" href="#game.asteroid.Asteroid.offscreen" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Полностью ли астероид покинул левую границу окна.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.asteroid.Asteroid.collides">
+<span class="sig-name descname"><span class="pre">collides</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.asteroid.Asteroid.collides" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверить контакт круга с прямоугольником корабля.</p>
+<p>Находим ближайшую к центру круга точку прямоугольника. В отличие
+от сравнения двух прямоугольников, пустые углы не дают столкновения.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.renderer">
+<span id="id5"></span><h2>Отрисовка<a class="headerlink" href="#module-game.renderer" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Отрисовка космического поля, корабля и интерфейса средствами Pygame.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.renderer.Renderer">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.renderer.</span></span><span class="sig-name descname"><span class="pre">Renderer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисовать собственную векторную графику без внешних изображений.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.text">
+<span class="sig-name descname"><span class="pre">text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">17</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(226,</span> <span class="pre">237,</span> <span class="pre">244)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.text" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вывести текст с необязательным выравниванием по центру.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.background">
+<span class="sig-name descname"><span class="pre">background</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elapsed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.background" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Нарисовать звёзды и контур далёкой планеты.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.ship">
+<span class="sig-name descname"><span class="pre">ship</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elapsed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.ship" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Нарисовать корабль, кабину и пламя двигателя.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.asteroid">
+<span class="sig-name descname"><span class="pre">asteroid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">asteroid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elapsed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.asteroid" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Нарисовать камень с неровным контуром внутри круга столкновений.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.overlay">
+<span class="sig-name descname"><span class="pre">overlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.overlay" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показать карточку меню, паузы или результата поверх поля.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.renderer.Renderer.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.renderer.Renderer.draw" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Нарисовать кадр с учётом текущего состояния партии.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.results">
+<span id="id6"></span><h2>Хранение результатов<a class="headerlink" href="#module-game.results" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Чтение и безопасное сохранение истории партий в JSON.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.results.ResultStore">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.results.</span></span><span class="sig-name descname"><span class="pre">ResultStore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">WindowsPath('C:/Users/Rizze/Documents/ChatGPT/Universaty/Выполненные</span> <span class="pre">работы/Языки/GameAsteroids/results/results.json')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.results.ResultStore" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Добавлять результаты, сохраняя прежний файл при ошибке записи.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.results.ResultStore.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.results.ResultStore.load" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Прочитать список партий; повреждённую историю не перезаписывать.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.results.ResultStore.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.results.ResultStore.append" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Записать обновлённый список через временный файл и замену.</p>
+<p>Исключения OSError и ValueError обрабатывает приложение: игра
+остаётся доступной даже при повреждении истории или запрете записи.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.settings">
+<span id="id7"></span><h2>Настройки<a class="headerlink" href="#module-game.settings" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Размеры окна, границы игровой области и палитра.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Кромка орбиты</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Запуск и правила</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Устройство проекта</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Модули и классы</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-main">Запуск</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.app">Приложение</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.session">Игровые правила</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.renderer">Отрисовка</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.results">Хранение результатов</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.settings">Настройки</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="architecture.html" title="предыдущая глава">Устройство проекта</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

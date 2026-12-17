@@ -8,7 +8,7 @@ import pygame
 from game.session import Session
 from game.renderer import Renderer
 from game.results import DEFAULT_RESULTS, ResultStore
-from game.settings import FPS, HEIGHT, TITLE, WIDTH
+from game.settings import ACTION_RECT, CYAN, FPS, HEIGHT, TITLE, WIDTH
 
 
 class Game:
@@ -51,19 +51,26 @@ class Game:
             self.save_message = "Ошибка сохранения: подробности в консоли"
             print(f"Не удалось сохранить результат: {error}", file=sys.stderr)
 
+    def primary_action(self):
+        """Выполнить действие центральной кнопки или клавиши Enter."""
+        if self.session.state in ("menu", "game_over"):
+            self.start_session()
+        elif self.session.state == "paused":
+            self.session.toggle_pause()
+
     def handle_event(self, event):
         """Обработать запуск, паузу, перезапуск, выход и потерю фокуса."""
         if event.type == pygame.QUIT:
             self.running = False
-        elif event.type == pygame.WINDOWFOCUSLOST:
+        elif event.type in (pygame.WINDOWFOCUSLOST, pygame.WINDOWMINIMIZED):
             if self.session.state == "playing":
                 self.session.toggle_pause()
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1 and pygame.Rect(ACTION_RECT).collidepoint(event.pos):
+                self.primary_action()
         elif event.type == pygame.KEYDOWN:
-            if event.key in (pygame.K_RETURN, pygame.K_SPACE):
-                if self.session.state in ("menu", "game_over"):
-                    self.start_session()
-                elif self.session.state == "paused":
-                    self.session.toggle_pause()
+            if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
+                self.primary_action()
             elif event.key == pygame.K_r and self.session.state == "game_over":
                 self.start_session()
             elif event.key in (pygame.K_ESCAPE, pygame.K_p):
@@ -79,6 +86,9 @@ class Game:
         try:
             screen = pygame.display.set_mode((WIDTH, HEIGHT))
             pygame.display.set_caption(TITLE)
+            icon = pygame.Surface((32, 32), pygame.SRCALPHA)
+            pygame.draw.polygon(icon, CYAN, [(30, 16), (2, 4), (8, 16), (2, 28)])
+            pygame.display.set_icon(icon)
             renderer = Renderer(screen)
             clock = pygame.time.Clock()
             self.running = True
