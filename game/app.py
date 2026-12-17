@@ -8,7 +8,7 @@ import pygame
 from game.session import Session
 from game.renderer import Renderer
 from game.results import DEFAULT_RESULTS, ResultStore
-from game.settings import (ACTION_RECT, CYAN, DIFFICULTIES, DIFFICULTY_RECTS,
+from game.settings import (ACCENT_LIGHT, ACTION_RECT, DIFFICULTIES, DIFFICULTY_RECTS,
                            FPS, HEIGHT, TITLE, WIDTH)
 
 
@@ -109,7 +109,7 @@ class Game:
             screen = pygame.display.set_mode((WIDTH, HEIGHT))
             pygame.display.set_caption(TITLE)
             icon = pygame.Surface((32, 32), pygame.SRCALPHA)
-            pygame.draw.polygon(icon, CYAN, [(30, 16), (2, 4), (8, 16), (2, 28)])
+            pygame.draw.polygon(icon, ACCENT_LIGHT, [(30, 16), (2, 4), (8, 16), (2, 28)])
             pygame.display.set_icon(icon)
             renderer = Renderer(screen)
             clock = pygame.time.Clock()
